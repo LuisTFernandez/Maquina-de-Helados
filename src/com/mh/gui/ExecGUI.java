@@ -170,6 +170,11 @@ public class ExecGUI extends javax.swing.JFrame {
         jMenu1.setText("Menu");
 
         jMenuItemInformeVentas.setText("Informe de ventas");
+        jMenuItemInformeVentas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItemInformeVentasActionPerformed(evt);
+            }
+        });
         jMenu1.add(jMenuItemInformeVentas);
 
         jMenuBar1.add(jMenu1);
@@ -278,6 +283,12 @@ public class ExecGUI extends javax.swing.JFrame {
     private void jButtonIntroducirDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIntroducirDineroActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButtonIntroducirDineroActionPerformed
+
+    private void jMenuItemInformeVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInformeVentasActionPerformed
+        // TODO add your handling code here:
+        DialogInformeVentas dInformeVentas = new DialogInformeVentas(this,true);
+        dInformeVentas.setVisible(true);
+    }//GEN-LAST:event_jMenuItemInformeVentasActionPerformed
 
     /**
      * @param args the command line arguments
