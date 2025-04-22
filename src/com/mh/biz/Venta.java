@@ -9,6 +9,7 @@ package com.mh.biz;
  * @author tarde
  */
 public class Venta {
+
     private String fecha_hora = null;
     private String posicion;
     private String nombre;
@@ -24,11 +25,20 @@ public class Venta {
         this.cantidad = cantidad;
     }
 
+    public Venta(String fechaHora, String posicion, String nombre, double precio, String tipo, int cantidad) {
+        this.fecha_hora = fechaHora;
+        this.posicion = posicion;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.tipo = tipo;
+        this.cantidad = cantidad;
+    }
+
     @Override
     public String toString() {
         return "Ventas{" + "posicion=" + posicion + ", nombre=" + nombre + ", precio=" + precio + ", tipo=" + tipo + ", cantidad=" + cantidad + '}';
     }
-    
+
     public String getPosicion() {
         return posicion;
     }
@@ -76,6 +86,5 @@ public class Venta {
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
     }
-    
-    
+
 }

@@ -47,7 +47,7 @@ public class HeladoDAOImpl implements HeladoDAO, AutoCloseable {
                 posicion = resul.getString("posicion");
                 nombre = resul.getString("nombre");
                 tipo = resul.getString("tipo");
-                precio = resul.getFloat("precio");
+                precio = resul.getDouble("precio");
                 cantidad = resul.getInt("cantidad");
                 al.add(new Helado(posicion, nombre, precio, tipo, cantidad));
             }
@@ -72,7 +72,7 @@ public class HeladoDAOImpl implements HeladoDAO, AutoCloseable {
             if (resul.next()) {
                 nombre = resul.getString("nombre");
                 tipo = resul.getString("tipo");
-                precio = resul.getFloat("precio");
+                precio = resul.getDouble("precio");
                 cantidad = resul.getInt("cantidad");
                 h = new Helado(posicion, nombre, precio, tipo, cantidad);
             }

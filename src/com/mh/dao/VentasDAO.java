@@ -5,6 +5,7 @@
 package com.mh.dao;
 
 import com.mh.biz.Venta;
+import java.util.ArrayList;
 
 /**
  *
@@ -12,4 +13,5 @@ import com.mh.biz.Venta;
  */
 public interface VentasDAO {
     public boolean insertVenta(Venta v) throws Exception;
+    public ArrayList<Venta> getTodasVentas() throws Exception ;
 }

@@ -62,6 +62,28 @@ public class MaquinaHelados {
         return s;
     }
 
+    public ArrayList<Helado> getTodosHelados() throws Exception {
+        ArrayList<Helado> ah = new ArrayList<Helado>();
+        Helado h = null;
+        try (HeladoDAOImpl himpl = new HeladoDAOImpl()){
+            ah = (ArrayList<Helado>) himpl.getTodosHelados();
+        } catch (Exception e){
+            throw e;
+        }
+        return ah;
+    }
+
+    public ArrayList<Venta> getTodasVentas() throws Exception {
+        ArrayList<Venta> av = new ArrayList<Venta>();
+        Venta v = null;
+        try (VentasDAOImpl vimpl = new VentasDAOImpl();) {
+            av = (ArrayList<Venta>) vimpl.getTodasVentas();
+        } catch (Exception e) {
+            throw e;
+        }
+        return av;
+    }
+
     public double getMonedero() {
         return monedero;
     }
