@@ -7,6 +7,7 @@ package com.mh.gui;
 import com.mh.biz.*;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -123,6 +124,11 @@ public class ExecGUI extends javax.swing.JFrame {
         });
 
         jButtonDevolverDinero2.setText("D");
+        jButtonDevolverDinero2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonDevolverDinero2ActionPerformed(evt);
+            }
+        });
 
         jButton1.setText("1");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -445,7 +451,15 @@ public class ExecGUI extends javax.swing.JFrame {
 
     private void jButtonPedirHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPedirHeladoActionPerformed
         // TODO add your handling code here:
+ 
     }//GEN-LAST:event_jButtonPedirHeladoActionPerformed
+
+    private void jButtonDevolverDinero2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDevolverDinero2ActionPerformed
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(null, "Se te ha devuelto " + this.mh.getMonedero() + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+        this.mh.setMonedero(0.00);
+        refrescarMonedero();
+    }//GEN-LAST:event_jButtonDevolverDinero2ActionPerformed
 
     /**
      * @param args the command line arguments
