@@ -46,6 +46,10 @@ public class ExecGUI extends javax.swing.JFrame {
         }
     }
 
+    public void refrescarMonedero() {
+        this.jTextMonedero.setText(mh.getMonedero() + "€");
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -73,7 +77,7 @@ public class ExecGUI extends javax.swing.JFrame {
         jButton7 = new javax.swing.JButton();
         jButton8 = new javax.swing.JButton();
         jButton9 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
+        jTextMonedero = new javax.swing.JTextField();
         jPosicion = new javax.swing.JTextField();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
@@ -180,16 +184,16 @@ public class ExecGUI extends javax.swing.JFrame {
             }
         });
 
-        jTextField1.setEditable(false);
-        jTextField1.setBackground(new java.awt.Color(153, 153, 153));
-        jTextField1.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(0, 0, 0));
-        jTextField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextField1.setText("0,00€");
-        jTextField1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        jTextMonedero.setEditable(false);
+        jTextMonedero.setBackground(new java.awt.Color(153, 153, 153));
+        jTextMonedero.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
+        jTextMonedero.setForeground(new java.awt.Color(0, 0, 0));
+        jTextMonedero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        jTextMonedero.setText("0,00€");
+        jTextMonedero.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jTextMonedero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                jTextMonederoActionPerformed(evt);
             }
         });
 
@@ -232,7 +236,7 @@ public class ExecGUI extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextMonedero, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jPosicion, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
@@ -279,7 +283,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonIntroducirDinero, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButtonDevolverDinero2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextMonedero, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonPedirHelado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -324,12 +328,15 @@ public class ExecGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton6ActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void jTextMonederoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextMonederoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    }//GEN-LAST:event_jTextMonederoActionPerformed
 
     private void jButtonIntroducirDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIntroducirDineroActionPerformed
         // TODO add your handling code here:
+        DialogMonedas dIntroducirMonedas = new DialogMonedas(this, true);
+        dIntroducirMonedas.setVisible(true);
     }//GEN-LAST:event_jButtonIntroducirDineroActionPerformed
 
     private void jMenuItemInformeVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInformeVentasActionPerformed
@@ -449,7 +456,7 @@ public class ExecGUI extends javax.swing.JFrame {
         });
     }
 
-    MaquinaHelados mh = new MaquinaHelados();
+    protected MaquinaHelados mh = new MaquinaHelados();
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton0;
@@ -474,6 +481,6 @@ public class ExecGUI extends javax.swing.JFrame {
     private javax.swing.JTextField jPosicion;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTableHelados;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextMonedero;
     // End of variables declaration//GEN-END:variables
 }

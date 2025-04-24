@@ -15,6 +15,8 @@ public class DialogMonedas extends javax.swing.JDialog {
      */
     public DialogMonedas(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
+        this.padre = (ExecGUI) parent;
+        this.monedero = this.padre.mh.getMonedero();
         initComponents();
     }
 
@@ -29,12 +31,12 @@ public class DialogMonedas extends javax.swing.JDialog {
 
         jButton0 = new javax.swing.JButton();
         jDineroIntroducido = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        jButton010 = new javax.swing.JButton();
+        jButton020 = new javax.swing.JButton();
+        jButton005 = new javax.swing.JButton();
+        jButton050 = new javax.swing.JButton();
+        jButton2euro = new javax.swing.JButton();
+        jButton1euro = new javax.swing.JButton();
 
         jButton0.setText("0");
         jButton0.addActionListener(new java.awt.event.ActionListener() {
@@ -50,7 +52,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         jDineroIntroducido.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jDineroIntroducido.setForeground(new java.awt.Color(0, 0, 0));
         jDineroIntroducido.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jDineroIntroducido.setText("0,00€");
+        jDineroIntroducido.setText(Double.toString(this.monedero) + "€");
         jDineroIntroducido.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
         jDineroIntroducido.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -58,45 +60,45 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
-        jButton1.setText("0");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        jButton010.setText("0,10€");
+        jButton010.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                jButton010ActionPerformed(evt);
             }
         });
 
-        jButton2.setText("0");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        jButton020.setText("0,20€");
+        jButton020.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                jButton020ActionPerformed(evt);
             }
         });
 
-        jButton3.setText("0");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        jButton005.setText("0,05€");
+        jButton005.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                jButton005ActionPerformed(evt);
             }
         });
 
-        jButton4.setText("0");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        jButton050.setText("0,50€");
+        jButton050.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                jButton050ActionPerformed(evt);
             }
         });
 
-        jButton5.setText("0");
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
+        jButton2euro.setText("2€");
+        jButton2euro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
+                jButton2euroActionPerformed(evt);
             }
         });
 
-        jButton6.setText("0");
-        jButton6.addActionListener(new java.awt.event.ActionListener() {
+        jButton1euro.setText("1€");
+        jButton1euro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton6ActionPerformed(evt);
+                jButton1euroActionPerformed(evt);
             }
         });
 
@@ -108,18 +110,18 @@ public class DialogMonedas extends javax.swing.JDialog {
                 .addContainerGap(55, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton1euro, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButton2euro, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jDineroIntroducido, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton005, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jButton010, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton020, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(32, 32, 32)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jButton050, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(54, 54, 54))
         );
         layout.setVerticalGroup(
@@ -129,16 +131,16 @@ public class DialogMonedas extends javax.swing.JDialog {
                 .addComponent(jDineroIntroducido, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(49, 49, 49)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton010, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton005, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(37, 37, 37)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton020, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton050, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton2euro, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton1euro, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(66, Short.MAX_VALUE))
         );
 
@@ -151,41 +153,61 @@ public class DialogMonedas extends javax.swing.JDialog {
 
     private void jButton0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton0ActionPerformed
         // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicion.getText();
-        if (texto.length() < 2) {
-            this.jPosicion.setText(texto + 0);
-        }
+
     }//GEN-LAST:event_jButton0ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void jButton010ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton010ActionPerformed
         // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicion.getText();
-        if (texto.length() < 2) {
-            this.jPosicion.setText(texto + 0);
-        }
-    }//GEN-LAST:event_jButton1ActionPerformed
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.10);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
+    }//GEN-LAST:event_jButton010ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void jButton020ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton020ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.20);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_jButton020ActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void jButton005ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton005ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton4ActionPerformed
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.05);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_jButton005ActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void jButton050ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton050ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton6ActionPerformed
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.50);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
+
+    }//GEN-LAST:event_jButton050ActionPerformed
+
+    private void jButton2euroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2euroActionPerformed
+        // TODO add your handling code here:
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 2.00);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
+
+    }//GEN-LAST:event_jButton2euroActionPerformed
+
+    private void jButton1euroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1euroActionPerformed
+        // TODO add your handling code here:
+        this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 1.00);
+        this.monedero = this.padre.mh.getMonedero();
+        this.jDineroIntroducido.setText(monedero + "€");
+        this.padre.refrescarMonedero();
+
+    }//GEN-LAST:event_jButton1euroActionPerformed
 
     /**
      * @param args the command line arguments
@@ -217,6 +239,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+
                 DialogMonedas dialog = new DialogMonedas(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
@@ -229,14 +252,17 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
     }
 
+    ExecGUI padre;
+    protected double monedero;
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton0;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JTextField jDineroIntroducido;
+    private javax.swing.JButton jButton005;
+    private javax.swing.JButton jButton010;
+    private javax.swing.JButton jButton020;
+    private javax.swing.JButton jButton050;
+    private javax.swing.JButton jButton1euro;
+    private javax.swing.JButton jButton2euro;
+    protected javax.swing.JTextField jDineroIntroducido;
     // End of variables declaration//GEN-END:variables
 }

@@ -15,7 +15,7 @@ import java.util.ArrayList;
  */
 public class MaquinaHelados {
 
-    private double monedero = 0;
+    private double monedero = 0.00;
     private double ingresos = 0;
 
     public MaquinaHelados() {
