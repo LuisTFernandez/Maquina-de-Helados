@@ -486,23 +486,23 @@ public class ExecGUI extends javax.swing.JFrame {
             String helado = this.mh.pedirHelado(this.jPosicionHelado.getText()).getNombre();
             this.refrescarTabla();
             this.jPosicionHelado.setText("");
-            JOptionPane.showMessageDialog(null, "¡Toma tu helado! " + helado, "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "¡Toma tu helado! " + helado, "COMPRA_COMPLETADA", JOptionPane.INFORMATION_MESSAGE);
             if (this.mh.getMonedero() > 0) {
-                JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
                 this.mh.setMonedero(0.00);
                 this.refrescarMonedero();
             }
 
         } catch (NotValidPositionException ex) {
-            JOptionPane.showMessageDialog(null, "Posición introducida inexistente", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Posición introducida inexistente", "POSICION_INEXISTENTE", JOptionPane.ERROR_MESSAGE);
 
         } catch (QuantityExceededException ex) {
-            JOptionPane.showMessageDialog(null, "No quedan helados en esa posición", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No quedan helados en esa posición", "NO_HAY_HELADOS", JOptionPane.ERROR_MESSAGE);
         } catch (NotEnoughMoneyException ex) {
-            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "FALTA_DINERO", JOptionPane.ERROR_MESSAGE);
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "FALTA_DINERO", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_jButtonPedirHeladoActionPerformed
 
@@ -510,11 +510,11 @@ public class ExecGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         if (this.mh.getMonedero() > 0) {
 
-            JOptionPane.showMessageDialog(null, "Se te ha devuelto " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Se te ha devuelto " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
             this.mh.setMonedero(0.00);
             refrescarMonedero();
         } else {
-            JOptionPane.showMessageDialog(null, "No hay nada que devolver", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No hay nada que devolver", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_jButtonDevolverDinero2ActionPerformed
 
@@ -525,7 +525,7 @@ public class ExecGUI extends javax.swing.JFrame {
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         // TODO add your handling code here:
         if (this.mh.getMonedero() > 0) {
-            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_formWindowClosing
 
