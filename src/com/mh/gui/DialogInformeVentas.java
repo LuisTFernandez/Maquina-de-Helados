@@ -6,6 +6,7 @@ package com.mh.gui;
 
 import com.mh.biz.*;
 import java.util.ArrayList;
+import java.util.Locale;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -32,7 +33,7 @@ public class DialogInformeVentas extends javax.swing.JDialog {
             ArrayList<Venta> av = (ArrayList<Venta>) mh.getTodasVentas();
             for (int i = 0; i < av.size(); i++) {
                v = av.get(i);
-               Object[] o = {v.getFecha_hora(),v.getPosicion(),v.getNombre(),v.getPrecio() + "0€",v.getTipo(),v.getCantidad()};
+               Object[] o = {v.getFecha_hora(),v.getPosicion(),v.getNombre(),String.format(Locale.UK,"%.2f", v.getPrecio()) + "€",v.getTipo(),v.getCantidad()};
                mi.addRow(o);
             }
         } catch (Exception e){

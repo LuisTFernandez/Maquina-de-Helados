@@ -5,7 +5,9 @@
 package com.mh.gui;
 
 import com.mh.biz.*;
+import com.mh.exceptions.*;
 import java.util.ArrayList;
+import java.util.Locale;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 
@@ -35,7 +37,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 Object[] o = {
                     h.getPosicion(),
                     h.getNombre(),
-                    h.getPrecio() + "0€",
+                    String.format(Locale.UK, "%.2f", h.getPrecio()) + "€",
                     h.getTipo(),
                     h.getCantidad()
                 };
@@ -46,11 +48,10 @@ public class ExecGUI extends javax.swing.JFrame {
             System.out.println("Error al mostrar la tabla de helados.");
         }
     }
-    
-    public void refrescarMonedero() {
-        this.jTextMonedero.setText(mh.getMonedero() + "0€");
-    }
 
+    public void refrescarMonedero() {
+        this.jTextMonedero.setText(String.format(Locale.UK, "%.2f" ,mh.getMonedero()) + "€");
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -105,7 +106,18 @@ public class ExecGUI extends javax.swing.JFrame {
             new String [] {
                 "Posicion", "Nombre", "Precio", "Tipo", "Cantidad"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTableHelados.setColumnSelectionAllowed(false);
+        jTableHelados.setEditingColumn(0);
+        jTableHelados.setEditingRow(0);
         jTableHelados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jTableHeladosMouseClicked(evt);
@@ -115,6 +127,13 @@ public class ExecGUI extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setViewportView(jTableHelados);
+        if (jTableHelados.getColumnModel().getColumnCount() > 0) {
+            jTableHelados.getColumnModel().getColumn(0).setHeaderValue("Posicion");
+            jTableHelados.getColumnModel().getColumn(1).setHeaderValue("Nombre");
+            jTableHelados.getColumnModel().getColumn(2).setHeaderValue("Precio");
+            jTableHelados.getColumnModel().getColumn(3).setHeaderValue("Tipo");
+            jTableHelados.getColumnModel().getColumn(4).setHeaderValue("Cantidad");
+        }
 
         jButtonIntroducirDinero.setText("Introducir dinero");
         jButtonIntroducirDinero.addActionListener(new java.awt.event.ActionListener() {
@@ -464,15 +483,41 @@ public class ExecGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonRetrocederPedirHeladoActionPerformed
 
     private void jButtonPedirHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPedirHeladoActionPerformed
-        // TODO add your handling code here:
+        try {
+            // TODO add your handling code here:
+            String helado = this.mh.pedirHelado(this.jPosicionHelado.getText()).getNombre();
+            this.refrescarTabla();
+            this.jPosicionHelado.setText("");
+            JOptionPane.showMessageDialog(null, "¡Toma tu helado! " + helado, "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            if (this.mh.getMonedero() > 0) {
+                JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+                this.mh.setMonedero(0.00);
+                this.refrescarMonedero();
+            }
 
+        } catch (NotValidPositionException ex) {
+            JOptionPane.showMessageDialog(null, "Posición introducida inexistente", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+
+        } catch (QuantityExceededException ex) {
+            JOptionPane.showMessageDialog(null, "No quedan helados en esa posición", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+        } catch (NotEnoughMoneyException ex) {
+            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, "No tiene dinero suficiente para ese helado", "ERROR_MESSAGE", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButtonPedirHeladoActionPerformed
 
     private void jButtonDevolverDinero2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDevolverDinero2ActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(null, "Se te ha devuelto " + this.mh.getMonedero() + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
-        this.mh.setMonedero(0.00);
-        refrescarMonedero();
+        if (this.mh.getMonedero() > 0) {
+
+            JOptionPane.showMessageDialog(null, "Se te ha devuelto " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            this.mh.setMonedero(0.00);
+            refrescarMonedero();
+        } else {
+            JOptionPane.showMessageDialog(null, "No hay nada que devolver", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+        }
     }//GEN-LAST:event_jButtonDevolverDinero2ActionPerformed
 
     private void jTableHeladosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMousePressed
@@ -481,8 +526,8 @@ public class ExecGUI extends javax.swing.JFrame {
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         // TODO add your handling code here:
-        if (this.mh.getMonedero() > 0.00d) {
-            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + this.mh.getMonedero() + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+        if (this.mh.getMonedero() > 0) {
+            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_formWindowClosing
 
