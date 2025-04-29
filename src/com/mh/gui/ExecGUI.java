@@ -46,10 +46,15 @@ public class ExecGUI extends javax.swing.JFrame {
             System.out.println("Error al mostrar la tabla de helados.");
         }
     }
-
-    public void refrescarMonedero() {
+    
+    public void refrescarMonedero05() {
         this.jTextMonedero.setText(mh.getMonedero() + "€");
     }
+
+    public void refrescarMonedero() {
+        this.jTextMonedero.setText(mh.getMonedero() + "0€");
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -89,6 +94,11 @@ public class ExecGUI extends javax.swing.JFrame {
         jMenuItem2.setText("jMenuItem2");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         jTableHelados.setAutoCreateRowSorter(true);
         jTableHelados.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -100,6 +110,14 @@ public class ExecGUI extends javax.swing.JFrame {
                 "Posicion", "Nombre", "Precio", "Tipo", "Cantidad"
             }
         ));
+        jTableHelados.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTableHeladosMouseClicked(evt);
+            }
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                jTableHeladosMousePressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTableHelados);
 
         jButtonIntroducirDinero.setText("Introducir dinero");
@@ -205,7 +223,7 @@ public class ExecGUI extends javax.swing.JFrame {
         jTextMonedero.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jTextMonedero.setForeground(new java.awt.Color(0, 0, 0));
         jTextMonedero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jTextMonedero.setText("0,00€");
+        jTextMonedero.setText("0.00€");
         jTextMonedero.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
         jTextMonedero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -451,7 +469,7 @@ public class ExecGUI extends javax.swing.JFrame {
 
     private void jButtonPedirHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPedirHeladoActionPerformed
         // TODO add your handling code here:
- 
+
     }//GEN-LAST:event_jButtonPedirHeladoActionPerformed
 
     private void jButtonDevolverDinero2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDevolverDinero2ActionPerformed
@@ -460,6 +478,21 @@ public class ExecGUI extends javax.swing.JFrame {
         this.mh.setMonedero(0.00);
         refrescarMonedero();
     }//GEN-LAST:event_jButtonDevolverDinero2ActionPerformed
+
+    private void jTableHeladosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMousePressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTableHeladosMousePressed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // TODO add your handling code here:
+        if (this.mh.getMonedero() > 0.00d) {
+            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + this.mh.getMonedero() + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }//GEN-LAST:event_formWindowClosing
+
+    private void jTableHeladosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTableHeladosMouseClicked
 
     /**
      * @param args the command line arguments
