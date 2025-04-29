@@ -62,7 +62,16 @@ public class DialogInformeVentas extends javax.swing.JDialog {
             new String [] {
                 "Fecha hora", "Posición", "Nombre", "Precio", "Tipo", "Cantidad"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTableInformeVentas.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(jTableInformeVentas);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());

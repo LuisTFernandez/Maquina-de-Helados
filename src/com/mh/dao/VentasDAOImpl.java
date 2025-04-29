@@ -64,7 +64,7 @@ public class VentasDAOImpl implements VentasDAO, AutoCloseable {
         String tipo;
         int cantidad;
         
-        String sql = "SELECT fecha_hora, posicion, nombre, tipo, precio, cantidad FROM venta";
+        String sql = "SELECT fecha_hora, posicion, nombre, tipo, precio, cantidad FROM venta order by fecha_hora DESC";
         
         try (Connection con = DriverManager.getConnection(Configuration.URL); PreparedStatement sentencia = con.prepareStatement(sql); ResultSet resul = sentencia.executeQuery();) {
             while (resul.next()) {

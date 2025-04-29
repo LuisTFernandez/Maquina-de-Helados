@@ -54,7 +54,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         jDineroIntroducido.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jDineroIntroducido.setForeground(new java.awt.Color(0, 0, 0));
         jDineroIntroducido.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jDineroIntroducido.setText("0.00€");
+        jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", this.monedero) + "€" );
         jDineroIntroducido.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
         jDineroIntroducido.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -179,7 +179,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.05);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(this.monedero + "€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", this.monedero) + "€");
         this.padre.refrescarMonedero();
     }//GEN-LAST:event_jButton005ActionPerformed
 

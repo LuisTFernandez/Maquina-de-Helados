@@ -50,7 +50,7 @@ public class ExecGUI extends javax.swing.JFrame {
     }
 
     public void refrescarMonedero() {
-        this.jTextMonedero.setText(String.format(Locale.UK, "%.2f" ,mh.getMonedero()) + "€");
+        this.jTextMonedero.setText(String.format(Locale.UK, "%.2f", mh.getMonedero()) + "€");
     }
 
     /**
@@ -116,8 +116,7 @@ public class ExecGUI extends javax.swing.JFrame {
             }
         });
         jTableHelados.setColumnSelectionAllowed(false);
-        jTableHelados.setEditingColumn(0);
-        jTableHelados.setEditingRow(0);
+        jTableHelados.getTableHeader().setReorderingAllowed(false);
         jTableHelados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jTableHeladosMouseClicked(evt);
@@ -126,14 +125,12 @@ public class ExecGUI extends javax.swing.JFrame {
                 jTableHeladosMousePressed(evt);
             }
         });
+        jTableHelados.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                jTableHeladosKeyPressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTableHelados);
-        if (jTableHelados.getColumnModel().getColumnCount() > 0) {
-            jTableHelados.getColumnModel().getColumn(0).setHeaderValue("Posicion");
-            jTableHelados.getColumnModel().getColumn(1).setHeaderValue("Nombre");
-            jTableHelados.getColumnModel().getColumn(2).setHeaderValue("Precio");
-            jTableHelados.getColumnModel().getColumn(3).setHeaderValue("Tipo");
-            jTableHelados.getColumnModel().getColumn(4).setHeaderValue("Cantidad");
-        }
 
         jButtonIntroducirDinero.setText("Introducir dinero");
         jButtonIntroducirDinero.addActionListener(new java.awt.event.ActionListener() {
@@ -246,6 +243,7 @@ public class ExecGUI extends javax.swing.JFrame {
             }
         });
 
+        jPosicionHelado.setEditable(false);
         jPosicionHelado.setBackground(new java.awt.Color(153, 153, 153));
         jPosicionHelado.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jPosicionHelado.setForeground(new java.awt.Color(0, 0, 0));
@@ -490,7 +488,7 @@ public class ExecGUI extends javax.swing.JFrame {
             this.jPosicionHelado.setText("");
             JOptionPane.showMessageDialog(null, "¡Toma tu helado! " + helado, "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
             if (this.mh.getMonedero() > 0) {
-                JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
                 this.mh.setMonedero(0.00);
                 this.refrescarMonedero();
             }
@@ -512,7 +510,7 @@ public class ExecGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         if (this.mh.getMonedero() > 0) {
 
-            JOptionPane.showMessageDialog(null, "Se te ha devuelto " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Se te ha devuelto " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
             this.mh.setMonedero(0.00);
             refrescarMonedero();
         } else {
@@ -527,13 +525,21 @@ public class ExecGUI extends javax.swing.JFrame {
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         // TODO add your handling code here:
         if (this.mh.getMonedero() > 0) {
-            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f" ,this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "INFORMATION_MESSAGE", JOptionPane.INFORMATION_MESSAGE);
         }
     }//GEN-LAST:event_formWindowClosing
 
     private void jTableHeladosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMouseClicked
         // TODO add your handling code here:
+        
+                 int fila = this.jTableHelados.rowAtPoint(evt.getPoint());
+                 this.jPosicionHelado.setText((String) this.jTableHelados.getValueAt(fila, 0));
+                 
     }//GEN-LAST:event_jTableHeladosMouseClicked
+
+    private void jTableHeladosKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTableHeladosKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTableHeladosKeyPressed
 
     /**
      * @param args the command line arguments
