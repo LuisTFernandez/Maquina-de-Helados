@@ -160,7 +160,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.10);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(monedero + "0€"));
+        this.jDineroIntroducido.setText(String.format(monedero + "€"));
         this.padre.refrescarMonedero();
     }//GEN-LAST:event_jButton010ActionPerformed
 
@@ -168,7 +168,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.20);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(monedero + "0€"));
+        this.jDineroIntroducido.setText(String.format(monedero + "€"));
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton020ActionPerformed
@@ -178,7 +178,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.05);
         this.monedero = this.padre.mh.getMonedero();
         this.jDineroIntroducido.setText(String.format(monedero + "€"));
-        this.padre.refrescarMonedero05();
+        this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton005ActionPerformed
 
@@ -186,7 +186,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.50);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(monedero + "0€"));
+        this.jDineroIntroducido.setText(String.format(monedero + "€"));
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton050ActionPerformed
@@ -195,7 +195,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 2.00);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(monedero + "0€"));
+        this.jDineroIntroducido.setText(String.format(monedero + "€"));
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton2euroActionPerformed
@@ -204,7 +204,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 1.00);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(monedero + "0€"));
+        this.jDineroIntroducido.setText(String.format(monedero + "€"));
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton1euroActionPerformed

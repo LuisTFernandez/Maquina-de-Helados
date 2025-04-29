@@ -47,10 +47,6 @@ public class ExecGUI extends javax.swing.JFrame {
         }
     }
     
-    public void refrescarMonedero05() {
-        this.jTextMonedero.setText(mh.getMonedero() + "€");
-    }
-
     public void refrescarMonedero() {
         this.jTextMonedero.setText(mh.getMonedero() + "0€");
     }
