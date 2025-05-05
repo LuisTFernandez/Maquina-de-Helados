@@ -48,6 +48,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
         jDineroIntroducido.setEditable(false);
         jDineroIntroducido.setBackground(new java.awt.Color(153, 153, 153));

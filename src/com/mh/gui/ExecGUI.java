@@ -6,10 +6,13 @@ package com.mh.gui;
 
 import com.mh.biz.*;
 import com.mh.exceptions.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -22,8 +25,17 @@ public class ExecGUI extends javax.swing.JFrame {
      */
     public ExecGUI() {
         initComponents();
+        fondoFrame();
         refrescarTabla();
     }
+
+    public void fondoFrame() {
+        setLayout(new BorderLayout());
+        JLabel background = new JLabel(new ImageIcon((new File("./FondoHelados.jpg")).getAbsolutePath()));
+        add(background);
+        background.setLayout(new FlowLayout());
+    }
+    
 
     public void refrescarTabla() {
         DefaultTableModel m = (DefaultTableModel) this.jTableHelados.getModel();
@@ -64,6 +76,7 @@ public class ExecGUI extends javax.swing.JFrame {
 
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
+        jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTableHelados = new javax.swing.JTable();
         jButtonIntroducirDinero = new javax.swing.JButton();
@@ -90,12 +103,17 @@ public class ExecGUI extends javax.swing.JFrame {
 
         jMenuItem2.setText("jMenuItem2");
 
+        jLabel1.setIcon(new javax.swing.ImageIcon("/home/tarde/NetBeansProjects/MH07/FondoMH.png")); // NOI18N
+        jLabel1.setText("jLabel1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
         });
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTableHelados.setAutoCreateRowSorter(true);
         jTableHelados.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -115,7 +133,6 @@ public class ExecGUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jTableHelados.setColumnSelectionAllowed(false);
         jTableHelados.getTableHeader().setReorderingAllowed(false);
         jTableHelados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -132,12 +149,15 @@ public class ExecGUI extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(jTableHelados);
 
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 34, -1, 281));
+
         jButtonIntroducirDinero.setText("Introducir dinero");
         jButtonIntroducirDinero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonIntroducirDineroActionPerformed(evt);
             }
         });
+        getContentPane().add(jButtonIntroducirDinero, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 349, 206, 40));
 
         jButtonRetrocederPedirHelado.setText("<");
         jButtonRetrocederPedirHelado.addActionListener(new java.awt.event.ActionListener() {
@@ -145,6 +165,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButtonRetrocederPedirHeladoActionPerformed(evt);
             }
         });
+        getContentPane().add(jButtonRetrocederPedirHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 402, 50, 41));
 
         jButtonPedirHelado.setText("Pedir Helado");
         jButtonPedirHelado.addActionListener(new java.awt.event.ActionListener() {
@@ -152,6 +173,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButtonPedirHeladoActionPerformed(evt);
             }
         });
+        getContentPane().add(jButtonPedirHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 402, 206, 40));
 
         jButtonDevolverDinero2.setText("D");
         jButtonDevolverDinero2.addActionListener(new java.awt.event.ActionListener() {
@@ -159,6 +181,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButtonDevolverDinero2ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButtonDevolverDinero2, new org.netbeans.lib.awtextra.AbsoluteConstraints(446, 349, 50, 40));
 
         jButton1.setText("1");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -166,6 +189,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(176, 475, 60, 33));
 
         jButton0.setText("0");
         jButton0.addActionListener(new java.awt.event.ActionListener() {
@@ -173,6 +197,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton0ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton0, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 475, 60, 33));
 
         jButton2.setText("2");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -180,6 +205,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton2ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(262, 475, 60, 33));
 
         jButton3.setText("3");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
@@ -187,6 +213,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton3ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 475, 60, 33));
 
         jButton4.setText("4");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -194,6 +221,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton4ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(434, 475, 60, 33));
 
         jButton6.setText("6");
         jButton6.addActionListener(new java.awt.event.ActionListener() {
@@ -201,6 +229,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton6ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(176, 520, 60, 33));
 
         jButton5.setText("5");
         jButton5.addActionListener(new java.awt.event.ActionListener() {
@@ -208,6 +237,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton5ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 520, 60, 33));
 
         jButton7.setText("7");
         jButton7.addActionListener(new java.awt.event.ActionListener() {
@@ -215,6 +245,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton7ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(262, 520, 60, 33));
 
         jButton8.setText("8");
         jButton8.addActionListener(new java.awt.event.ActionListener() {
@@ -222,6 +253,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton8ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 520, 60, 33));
 
         jButton9.setText("9");
         jButton9.addActionListener(new java.awt.event.ActionListener() {
@@ -229,6 +261,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jButton9ActionPerformed(evt);
             }
         });
+        getContentPane().add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(434, 520, 60, 33));
 
         jTextMonedero.setEditable(false);
         jTextMonedero.setBackground(new java.awt.Color(153, 153, 153));
@@ -242,6 +275,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jTextMonederoActionPerformed(evt);
             }
         });
+        getContentPane().add(jTextMonedero, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 348, 114, 40));
 
         jPosicionHelado.setEditable(false);
         jPosicionHelado.setBackground(new java.awt.Color(153, 153, 153));
@@ -254,6 +288,7 @@ public class ExecGUI extends javax.swing.JFrame {
                 jPosicionHeladoActionPerformed(evt);
             }
         });
+        getContentPane().add(jPosicionHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 401, 114, 40));
 
         jMenuBar1.setBackground(new java.awt.Color(204, 204, 204));
         jMenuBar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -273,118 +308,8 @@ public class ExecGUI extends javax.swing.JFrame {
 
         setJMenuBar(jMenuBar1);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(90, 90, 90)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTextMonedero, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPosicionHelado, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(jButtonRetrocederPedirHelado, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jButtonPedirHelado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButtonIntroducirDinero, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jButtonDevolverDinero2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(92, 92, 92))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton0, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(72, 72, 72)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(34, 34, 34)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButtonIntroducirDinero, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonDevolverDinero2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextMonedero, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButtonPedirHelado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonRetrocederPedirHelado, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
-                    .addComponent(jPosicionHelado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton0, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25))
-        );
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-
-            this.jPosicionHelado.setText(texto + 4);
-        }
-    }//GEN-LAST:event_jButton4ActionPerformed
-
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-            this.jPosicionHelado.setText(texto + 6);
-        }
-    }//GEN-LAST:event_jButton6ActionPerformed
-
-    private void jTextMonederoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextMonederoActionPerformed
-        // TODO add your handling code here:
-
-    }//GEN-LAST:event_jTextMonederoActionPerformed
-
-    private void jButtonIntroducirDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIntroducirDineroActionPerformed
-        // TODO add your handling code here:
-        DialogMonedas dIntroducirMonedas = new DialogMonedas(this, true);
-        dIntroducirMonedas.setVisible(true);
-    }//GEN-LAST:event_jButtonIntroducirDineroActionPerformed
 
     private void jMenuItemInformeVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemInformeVentasActionPerformed
         // TODO add your handling code here:
@@ -392,45 +317,12 @@ public class ExecGUI extends javax.swing.JFrame {
         dInformeVentas.setVisible(true);
     }//GEN-LAST:event_jMenuItemInformeVentasActionPerformed
 
-    private void jPosicionHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPosicionHeladoActionPerformed
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         // TODO add your handling code here:
-    }//GEN-LAST:event_jPosicionHeladoActionPerformed
-
-    private void jButton0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton0ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-            this.jPosicionHelado.setText(texto + 0);
+        if (this.mh.getMonedero() > 0) {
+            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
         }
-    }//GEN-LAST:event_jButton0ActionPerformed
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-            this.jPosicionHelado.setText(texto + 1);
-        }
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-            this.jPosicionHelado.setText(texto + 2);
-        }
-    }//GEN-LAST:event_jButton2ActionPerformed
-
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-        String texto = "";
-        texto = this.jPosicionHelado.getText();
-        if (texto.length() < 2) {
-            this.jPosicionHelado.setText(texto + 3);
-        }
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_formWindowClosing
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
@@ -440,6 +332,15 @@ public class ExecGUI extends javax.swing.JFrame {
             this.jPosicionHelado.setText(texto + 5);
         }
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+            this.jPosicionHelado.setText(texto + 6);
+        }
+    }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         // TODO add your handling code here:
@@ -467,6 +368,56 @@ public class ExecGUI extends javax.swing.JFrame {
             this.jPosicionHelado.setText(texto + 9);
         }
     }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+
+            this.jPosicionHelado.setText(texto + 4);
+        }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+            this.jPosicionHelado.setText(texto + 3);
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+            this.jPosicionHelado.setText(texto + 2);
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+            this.jPosicionHelado.setText(texto + 1);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton0ActionPerformed
+        // TODO add your handling code here:
+        String texto = "";
+        texto = this.jPosicionHelado.getText();
+        if (texto.length() < 2) {
+            this.jPosicionHelado.setText(texto + 0);
+        }
+    }//GEN-LAST:event_jButton0ActionPerformed
+
+    private void jPosicionHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPosicionHeladoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPosicionHeladoActionPerformed
 
     private void jButtonRetrocederPedirHeladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonRetrocederPedirHeladoActionPerformed
         // TODO add your handling code here:
@@ -518,28 +469,30 @@ public class ExecGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButtonDevolverDinero2ActionPerformed
 
-    private void jTableHeladosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMousePressed
+    private void jButtonIntroducirDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonIntroducirDineroActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTableHeladosMousePressed
+        DialogMonedas dIntroducirMonedas = new DialogMonedas(this, true);
+        dIntroducirMonedas.setVisible(true);
+    }//GEN-LAST:event_jButtonIntroducirDineroActionPerformed
 
-    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+    private void jTextMonederoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextMonederoActionPerformed
         // TODO add your handling code here:
-        if (this.mh.getMonedero() > 0) {
-            JOptionPane.showMessageDialog(null, "No olvides tu cambio " + String.format(Locale.UK, "%.2f", this.mh.getMonedero()) + "€", "DINERO_SOBRANTE", JOptionPane.INFORMATION_MESSAGE);
-        }
-    }//GEN-LAST:event_formWindowClosing
-
-    private void jTableHeladosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMouseClicked
-        // TODO add your handling code here:
-        
-                 int fila = this.jTableHelados.rowAtPoint(evt.getPoint());
-                 this.jPosicionHelado.setText((String) this.jTableHelados.getValueAt(fila, 0));
-                 
-    }//GEN-LAST:event_jTableHeladosMouseClicked
+    }//GEN-LAST:event_jTextMonederoActionPerformed
 
     private void jTableHeladosKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTableHeladosKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTableHeladosKeyPressed
+
+    private void jTableHeladosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMousePressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTableHeladosMousePressed
+
+    private void jTableHeladosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableHeladosMouseClicked
+        // TODO add your handling code here:
+
+        int fila = this.jTableHelados.rowAtPoint(evt.getPoint());
+        this.jPosicionHelado.setText((String) this.jTableHelados.getValueAt(fila, 0));
+    }//GEN-LAST:event_jTableHeladosMouseClicked
 
     /**
      * @param args the command line arguments
@@ -593,6 +546,7 @@ public class ExecGUI extends javax.swing.JFrame {
     private javax.swing.JButton jButtonIntroducirDinero;
     private javax.swing.JButton jButtonPedirHelado;
     private javax.swing.JButton jButtonRetrocederPedirHelado;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;

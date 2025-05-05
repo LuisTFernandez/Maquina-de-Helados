@@ -5,8 +5,13 @@
 package com.mh.gui;
 
 import com.mh.biz.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -21,25 +26,34 @@ public class DialogInformeVentas extends javax.swing.JDialog {
     public DialogInformeVentas(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fondoFrame();
         refrescarInforme();
     }
-    
-    public void refrescarInforme(){
+
+    public void fondoFrame() {
+        setLayout(new BorderLayout());
+        JLabel background = new JLabel(new ImageIcon((new File("./PortaPapeles.jpg")).getAbsolutePath()));
+        add(background);
+        background.setLayout(new FlowLayout());
+    }
+
+    public void refrescarInforme() {
         DefaultTableModel mi = (DefaultTableModel) this.jTableInformeVentas.getModel();
         mi.setNumRows(0);
-        
+
         Venta v = null;
         try {
             ArrayList<Venta> av = (ArrayList<Venta>) mh.getTodasVentas();
             for (int i = 0; i < av.size(); i++) {
-               v = av.get(i);
-               Object[] o = {v.getFecha_hora(),v.getPosicion(),v.getNombre(),String.format(Locale.UK,"%.2f", v.getPrecio()) + "€",v.getTipo(),v.getCantidad()};
-               mi.addRow(o);
+                v = av.get(i);
+                Object[] o = {v.getFecha_hora(), v.getPosicion(), v.getNombre(), String.format(Locale.UK, "%.2f", v.getPrecio()) + "€", v.getTipo(), v.getCantidad()};
+                mi.addRow(o);
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             System.out.println("Error al mostrar el informe");
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -53,6 +67,7 @@ public class DialogInformeVentas extends javax.swing.JDialog {
         jTableInformeVentas = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
         jTableInformeVentas.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jTableInformeVentas.setModel(new javax.swing.table.DefaultTableModel(
