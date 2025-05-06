@@ -4,7 +4,12 @@
  */
 package com.mh.gui;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.io.File;
 import java.util.Locale;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 
 /**
  *
@@ -20,6 +25,15 @@ public class DialogMonedas extends javax.swing.JDialog {
         this.padre = (ExecGUI) parent;
         this.monedero = this.padre.mh.getMonedero();
         initComponents();
+        fondoFrame();
+
+    }
+
+    public void fondoFrame() {
+        setLayout(new BorderLayout());
+        JLabel background = new JLabel(new ImageIcon((new File("./FondoDinero.png")).getAbsolutePath()));
+        add(background);
+        background.setLayout(new FlowLayout());
     }
 
     /**
@@ -51,7 +65,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         setResizable(false);
 
         jDineroIntroducido.setEditable(false);
-        jDineroIntroducido.setBackground(new java.awt.Color(153, 153, 153));
+        jDineroIntroducido.setBackground(new java.awt.Color(255, 255, 255));
         jDineroIntroducido.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jDineroIntroducido.setForeground(new java.awt.Color(0, 0, 0));
         jDineroIntroducido.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -63,6 +77,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton010.setBackground(new java.awt.Color(255, 255, 255));
         jButton010.setText("0,10€");
         jButton010.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -70,6 +85,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton020.setBackground(new java.awt.Color(255, 255, 255));
         jButton020.setText("0,20€");
         jButton020.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -77,6 +93,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton005.setBackground(new java.awt.Color(255, 255, 255));
         jButton005.setText("0,05€");
         jButton005.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -84,6 +101,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton050.setBackground(new java.awt.Color(255, 255, 255));
         jButton050.setText("0,50€");
         jButton050.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -91,6 +109,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton2euro.setBackground(new java.awt.Color(255, 255, 255));
         jButton2euro.setText("2€");
         jButton2euro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -98,6 +117,7 @@ public class DialogMonedas extends javax.swing.JDialog {
             }
         });
 
+        jButton1euro.setBackground(new java.awt.Color(255, 255, 255));
         jButton1euro.setText("1€");
         jButton1euro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -110,7 +130,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(55, Short.MAX_VALUE)
+                .addGap(55, 55, 55)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButton1euro, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -144,7 +164,7 @@ public class DialogMonedas extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton2euro, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1euro, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(66, Short.MAX_VALUE))
+                .addGap(66, 66, 66))
         );
 
         pack();
@@ -163,7 +183,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.10);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", monedero) +"€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", monedero) + "€");
         this.padre.refrescarMonedero();
     }//GEN-LAST:event_jButton010ActionPerformed
 
@@ -171,7 +191,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.20);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", monedero) +"€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", monedero) + "€");
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton020ActionPerformed
@@ -188,7 +208,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 0.50);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", monedero) +"€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", monedero) + "€");
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton050ActionPerformed
@@ -197,7 +217,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 2.00);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", monedero) +"€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", monedero) + "€");
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton2euroActionPerformed
@@ -206,7 +226,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.padre.mh.setMonedero(this.padre.mh.getMonedero() + 1.00);
         this.monedero = this.padre.mh.getMonedero();
-        this.jDineroIntroducido.setText(String.format(Locale.UK,"%.2f", monedero) +"€");
+        this.jDineroIntroducido.setText(String.format(Locale.UK, "%.2f", monedero) + "€");
         this.padre.refrescarMonedero();
 
     }//GEN-LAST:event_jButton1euroActionPerformed
