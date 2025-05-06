@@ -95,6 +95,7 @@ public class ExecGUI extends javax.swing.JFrame {
         jButton9 = new javax.swing.JButton();
         jTextMonedero = new javax.swing.JTextField();
         jPosicionHelado = new javax.swing.JTextField();
+        jLabelLuisPaula = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItemInformeVentas = new javax.swing.JMenuItem();
@@ -116,7 +117,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTableHelados.setAutoCreateRowSorter(true);
-        jTableHelados.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jTableHelados.setBorder(new javax.swing.border.MatteBorder(null));
         jTableHelados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -152,6 +153,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 34, -1, 281));
 
         jButtonIntroducirDinero.setText("Introducir dinero");
+        jButtonIntroducirDinero.setBorder(new javax.swing.border.MatteBorder(null));
         jButtonIntroducirDinero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonIntroducirDineroActionPerformed(evt);
@@ -160,6 +162,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButtonIntroducirDinero, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 349, 206, 40));
 
         jButtonRetrocederPedirHelado.setText("<");
+        jButtonRetrocederPedirHelado.setBorder(new javax.swing.border.MatteBorder(null));
         jButtonRetrocederPedirHelado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonRetrocederPedirHeladoActionPerformed(evt);
@@ -168,6 +171,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButtonRetrocederPedirHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 402, 50, 41));
 
         jButtonPedirHelado.setText("Pedir Helado");
+        jButtonPedirHelado.setBorder(new javax.swing.border.MatteBorder(null));
         jButtonPedirHelado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonPedirHeladoActionPerformed(evt);
@@ -176,6 +180,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButtonPedirHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 402, 206, 40));
 
         jButtonDevolverDinero2.setText("D");
+        jButtonDevolverDinero2.setBorder(new javax.swing.border.MatteBorder(null));
         jButtonDevolverDinero2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonDevolverDinero2ActionPerformed(evt);
@@ -184,6 +189,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButtonDevolverDinero2, new org.netbeans.lib.awtextra.AbsoluteConstraints(446, 349, 50, 40));
 
         jButton1.setText("1");
+        jButton1.setBorder(new javax.swing.border.MatteBorder(null));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton1ActionPerformed(evt);
@@ -192,6 +198,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(176, 475, 60, 33));
 
         jButton0.setText("0");
+        jButton0.setBorder(new javax.swing.border.MatteBorder(null));
         jButton0.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton0ActionPerformed(evt);
@@ -200,6 +207,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton0, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 475, 60, 33));
 
         jButton2.setText("2");
+        jButton2.setBorder(new javax.swing.border.MatteBorder(null));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
@@ -208,6 +216,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(262, 475, 60, 33));
 
         jButton3.setText("3");
+        jButton3.setBorder(new javax.swing.border.MatteBorder(null));
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton3ActionPerformed(evt);
@@ -216,6 +225,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 475, 60, 33));
 
         jButton4.setText("4");
+        jButton4.setBorder(new javax.swing.border.MatteBorder(null));
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton4ActionPerformed(evt);
@@ -224,6 +234,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(434, 475, 60, 33));
 
         jButton6.setText("6");
+        jButton6.setBorder(new javax.swing.border.MatteBorder(null));
         jButton6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton6ActionPerformed(evt);
@@ -232,6 +243,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(176, 520, 60, 33));
 
         jButton5.setText("5");
+        jButton5.setBorder(new javax.swing.border.MatteBorder(null));
         jButton5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton5ActionPerformed(evt);
@@ -240,6 +252,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 520, 60, 33));
 
         jButton7.setText("7");
+        jButton7.setBorder(new javax.swing.border.MatteBorder(null));
         jButton7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton7ActionPerformed(evt);
@@ -248,6 +261,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(262, 520, 60, 33));
 
         jButton8.setText("8");
+        jButton8.setBorder(new javax.swing.border.MatteBorder(null));
         jButton8.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton8ActionPerformed(evt);
@@ -256,6 +270,7 @@ public class ExecGUI extends javax.swing.JFrame {
         getContentPane().add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(348, 520, 60, 33));
 
         jButton9.setText("9");
+        jButton9.setBorder(new javax.swing.border.MatteBorder(null));
         jButton9.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton9ActionPerformed(evt);
@@ -269,7 +284,7 @@ public class ExecGUI extends javax.swing.JFrame {
         jTextMonedero.setForeground(new java.awt.Color(0, 0, 0));
         jTextMonedero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         jTextMonedero.setText("0.00€");
-        jTextMonedero.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jTextMonedero.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jTextMonedero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jTextMonederoActionPerformed(evt);
@@ -282,7 +297,7 @@ public class ExecGUI extends javax.swing.JFrame {
         jPosicionHelado.setFont(new java.awt.Font("Liberation Sans", 0, 18)); // NOI18N
         jPosicionHelado.setForeground(new java.awt.Color(0, 0, 0));
         jPosicionHelado.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        jPosicionHelado.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jPosicionHelado.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPosicionHelado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jPosicionHeladoActionPerformed(evt);
@@ -290,8 +305,15 @@ public class ExecGUI extends javax.swing.JFrame {
         });
         getContentPane().add(jPosicionHelado, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 401, 114, 40));
 
+        jLabelLuisPaula.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelLuisPaula.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabelLuisPaula.setText("MH Luis&Paula");
+        jLabelLuisPaula.setEnabled(false);
+        getContentPane().add(jLabelLuisPaula, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 560, 110, -1));
+        jLabelLuisPaula.getAccessibleContext().setAccessibleName("LuisPaula");
+
         jMenuBar1.setBackground(new java.awt.Color(204, 204, 204));
-        jMenuBar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jMenuBar1.setBorder(new javax.swing.border.MatteBorder(null));
         jMenuBar1.setForeground(new java.awt.Color(0, 0, 0));
 
         jMenu1.setText("Menu");
@@ -547,6 +569,7 @@ public class ExecGUI extends javax.swing.JFrame {
     private javax.swing.JButton jButtonPedirHelado;
     private javax.swing.JButton jButtonRetrocederPedirHelado;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabelLuisPaula;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
