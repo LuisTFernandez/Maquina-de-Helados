@@ -78,7 +78,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
 
         jButton010.setBackground(new java.awt.Color(255, 255, 255));
-        jButton010.setText("0,10€");
+        jButton010.setText("0.10€");
         jButton010.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton010ActionPerformed(evt);
@@ -86,7 +86,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
 
         jButton020.setBackground(new java.awt.Color(255, 255, 255));
-        jButton020.setText("0,20€");
+        jButton020.setText("0.20€");
         jButton020.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton020ActionPerformed(evt);
@@ -94,7 +94,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
 
         jButton005.setBackground(new java.awt.Color(255, 255, 255));
-        jButton005.setText("0,05€");
+        jButton005.setText("0.05€");
         jButton005.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton005ActionPerformed(evt);
@@ -102,7 +102,7 @@ public class DialogMonedas extends javax.swing.JDialog {
         });
 
         jButton050.setBackground(new java.awt.Color(255, 255, 255));
-        jButton050.setText("0,50€");
+        jButton050.setText("0.50€");
         jButton050.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton050ActionPerformed(evt);
